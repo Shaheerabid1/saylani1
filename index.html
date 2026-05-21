@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Job Connector</title>
+    <!-- Tailwind CSS for modern responsive layout styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .page-view { display: none; }
+        .page-view.active { display: block; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans flex flex-col min-h-screen">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-indigo-900 text-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="showPage('home')">
+                <span class="text-2xl font-bold tracking-wider">📍 LocalJob<span class="text-emerald-400">Connector</span></span>
+            </div>
+            <nav class="flex flex-wrap justify-center space-x-1 md:space-x-4 mt-4 md:mt-0 font-medium">
+                <button onclick="showPage('home')" class="px-3 py-2 rounded hover:bg-indigo-800 transition">Home</button>
+                <button onclick="showPage('find-jobs')" class="px-3 py-2 rounded hover:bg-indigo-800 transition">Find Jobs</button>
+                <button onclick="showPage('categories')" class="px-3 py-2 rounded hover:bg-indigo-800 transition">Categories</button>
+                <button onclick="showPage('post-job')" class="px-3 py-2 rounded hover:bg-indigo-800 transition">Post a Job</button>
+                <button onclick="showPage('about')" class="px-3 py-2 rounded hover:bg-indigo-800 transition">About</button>
+                <button onclick="showPage('contact')" class="px-3 py-2 rounded hover:bg-indigo-800 transition">Contact</button>
+                <button onclick="showPage('auth')" class="bg-emerald-500 text-indigo-950 px-4 py-2 rounded-md font-bold hover:bg-emerald-400 transition ml-2">Login / Signup</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- MAIN VIEW CONTAINER -->
+    <main class="flex-grow container mx-auto px-4 py-8">
+
+        <!-- 1. HOME PAGE -->
+        <section id="page-home" class="page-view active space-y-12">
+            <!-- Hero Banner -->
+            <div class="bg-gradient-to-r from-indigo-800 to-indigo-950 rounded-2xl p-8 md:p-16 text-center text-white shadow-xl">
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Find Your Next Opportunity, Right Around the Corner</h1>
+                <p class="text-lg text-indigo-200 mb-8 max-w-2xl mx-auto">Connecting local talent with businesses in your community. No long commutes, just great regional careers.</p>
+                
+                <!-- Quick Search -->
+                <div class="bg-white p-2 rounded-xl shadow-lg flex flex-col md:flex-row max-w-3xl mx-auto space-y-2 md:space-y-0 md:space-x-2 text-gray-800">
+                    <input type="text" placeholder="Job Title or Keywords" class="flex-grow p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <input type="text" placeholder="Zip Code / Neighborhood" class="w-full md:w-1/3 p-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 border-t md:border-t-0 md:border-l border-gray-200">
+                    <button onclick="showPage('find-jobs')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold px-6 py-3 rounded-lg transition">Search Jobs</button>
+                </div>
+            </div>
+
+            <!-- Featured Jobs Preview -->
+            <div>
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Featured Local Positions</h2>
+                    <button onclick="showPage('find-jobs')" class="text-indigo-600 font-semibold hover:underline">View All Jobs &rarr;</button>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Card 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow border border-gray-100 hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 text-xs font-bold uppercase rounded bg-emerald-100 text-emerald-800 mb-3">Full-Time</span>
+                            <h3 class="text-xl font-bold text-gray-900 mb-1">Junior Frontend Developer</h3>
+                            <p class="text-indigo-600 font-medium mb-4">PixelCraft Tech Solutions</p>
+                            <p class="text-gray-500 text-sm mb-4">📍 Downtown District (0.5 miles away)</p>
+                        </div>
+                        <button onclick="viewJob('Junior Frontend Developer', 'PixelCraft Tech Solutions', 'Downtown District')" class="w-full bg-gray-100 hover:bg-indigo-600 hover:text-white font-medium py-2 rounded-lg transition text-center text-sm">View Details</button>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow border border-gray-100 hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 text-xs font-bold uppercase rounded bg-amber-100 text-amber-800 mb-3">Part-Time</span>
+                            <h3 class="text-xl font-bold text-gray-900 mb-1">High School Math Tutor</h3>
+                            <p class="text-indigo-600 font-medium mb-4">Academy of Excellence</p>
+                            <p class="text-gray-500 text-sm mb-4">📍 Northside Education Hub</p>
+                        </div>
+                        <button onclick="viewJob('High School Math Tutor', 'Academy of Excellence', 'Northside Education Hub')" class="w-full bg-gray-100 hover:bg-indigo-600 hover:text-white font-medium py-2 rounded-lg transition text-center text-sm">View Details</button>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow border border-gray-100 hover:shadow-md transition flex flex-col justify-between">
+                        <div>
+                            <span class="inline-block px-3 py-1 text-xs font-bold uppercase rounded bg-indigo-100 text-indigo-800 mb-3">Contract</span>
+                            <h3 class="text-xl font-bold text-gray-900 mb-1">Local Delivery Driver</h3>
+                            <p class="text-indigo-600 font-medium mb-4">Apex Couriers & Logistics</p>
+                            <p class="text-gray-500 text-sm mb-4">📍 Industrial Park East</p>
+                        </div>
+                        <button onclick="viewJob('Local Delivery Driver', 'Apex Couriers & Logistics', 'Industrial Park East')" class="w-full bg-gray-100 hover:bg-indigo-600 hover:text-white font-medium py-2 rounded-lg transition text-center text-sm">View Details</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dual CTA Access -->
+            <div class="grid md:grid-cols-2 gap-8 bg-indigo-50 p-8 rounded-xl">
+                <div class="space-y-3">
+                    <h3 class="text-xl font-bold text-indigo-900">Are you looking for employment?</h3>
+                    <p class="text-gray-600">Discover local opportunities tailor-made for your schedule, skillsets, and community proximity.</p>
+                    <button onclick="showPage('find-jobs')" class="inline-block bg-indigo-600 text-white px-5 py-2.5 rounded-lg font-semibold shadow hover:bg-indigo-700 transition">Browse Job Directory</button>
+                </div>
+                <div class="space-y-3 border-t md:border-t-0 md:border-l border-indigo-200 pt-6 md:pt-0 md:pl-8">
+                    <h3 class="text-xl font-bold text-indigo-900">Need to hire local talent?</h3>
+                    <p class="text-gray-600">Post open positions directly to professionals living inside your target neighborhood or business zone.</p>
+                    <button onclick="showPage('post-job')" class="inline-block bg-emerald-500 text-white px-5 py-2.5 rounded-lg font-semibold shadow hover:bg-emerald-600 transition">Publish a Job Opening</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. FIND JOBS (JOB LISTINGS PAGE) -->
+        <section id="page-find-jobs" class="page-view space-y-6">
+            <h2 class="text-3xl font-bold text-gray-900">Available Job Openings</h2>
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Filters Sidebar -->
+                <aside class="w-full lg:w-1/4 bg-white p-6 rounded-xl shadow border border-gray-200 h-fit space-y-6">
+                    <h3 class="text-lg font-bold text-gray-900 border-b pb-2">Filter Search</h3>
+                    <div>
+                        <label class="block font-semibold mb-2 text-sm text-gray-700">Distance Radius</label>
+                        <input type="range" class="w-full accent-indigo-600" min="1" max="50" value="15">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1"><span>1 mi</span><span>50 mi</span></div>
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-2 text-sm text-gray-700">Job Classification</label>
+                        <div class="space-y-2 text-sm">
+                            <label class="flex items-center"><input type="checkbox" checked class="rounded mr-2 text-indigo-600"> Full-Time</label>
+                            <label class="flex items-center"><input type="checkbox" checked class="rounded mr-2 text-indigo-600"> Part-Time</label>
+                            <label class="flex items-center"><input type="checkbox" class="rounded mr-2 text-indigo-600"> Contract / Freelance</label>
+                            <label class="flex items-center"><input type="checkbox" class="rounded mr-2 text-indigo-600"> Internship</label>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-2 text-sm text-gray-700">Industry Categories</label>
+                        <select class="w-full border border-gray-300 p-2 rounded focus:outline-indigo-600 text-sm">
+                            <option>All Sectors</option>
+                            <option>Information Technology</option>
+                            <option>Education & Academics</option>
+                            <option>Sales & Marketing</option>
+                            <option>Government & Public Work</option>
+                        </select>
+                    </div>
+                </aside>
+                
+                <!-- Listings Grid -->
+                <div class="flex-grow space-y-4">
+                    <p class="text-sm text-gray-500">Showing 3 verified job listings found locally</p>
+                    <!-- Row 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:border-indigo-300 transition">
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900">Junior Frontend Developer</h4>
+                            <p class="text-indigo-600 font-medium">PixelCraft Tech Solutions</p>
+                            <div class="flex flex-wrap gap-2 mt-2 text-sm text-gray-500">
+                                <span>📍 Downtown District</span> &bull; <span>💰 $60,000 - $75,000</span>
+                            </div>
+                        </div>
+                        <button onclick="viewJob('Junior Frontend Developer', 'PixelCraft Tech Solutions', 'Downtown District')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded font-medium text-sm transition shadow">View Details</button>
+                    </div>
+                    <!-- Row 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:border-indigo-300 transition">
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900">High School Math Tutor</h4>
+                            <p class="text-indigo-600 font-medium">Academy of Excellence</p>
+                            <div class="flex flex-wrap gap-2 mt-2 text-sm text-gray-500">
+                                <span>📍 Northside Hub</span> &bull; <span>💰 $35 / hour</span>
+                            </div>
+                        </div>
+                        <button onclick="viewJob('High School Math Tutor', 'Academy of Excellence', 'Northside Hub')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded font-medium text-sm transition shadow">View Details</button>
+                    </div>
+                    <!-- Row 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow border border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:border-indigo-300 transition">
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900">Local Delivery Driver</h4>
+                            <p class="text-indigo-600 font-medium">Apex Couriers & Logistics</p>
+                            <div class="flex flex-wrap gap-2 mt-2 text-sm text-gray-500">
+                                <span>📍 Industrial Park East</span> &bull; <span>💰 $20 / hour</span>
+                            </div>
+                        </div>
+                        <button onclick="viewJob('Local Delivery Driver', 'Apex Couriers & Logistics', 'Industrial Park East')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded font-medium text-sm transition shadow">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. JOB DETAILS PAGE -->
+        <section id="page-job-details" class="page-view max-w-4xl mx-auto bg-white p-6 md:p-8 rounded-xl shadow border border-gray-200 space-y-6">
+            <button onclick="showPage('find-jobs')" class="text-indigo-600 hover:underline text-sm font-semibold">&larr; Back to Directory</button>
+            <div class="border-b pb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 id="detail-title" class="text-3xl font-bold text-gray-900">Job Title Placeholder</h2>
+                    <p id="detail-company" class="text-xl text-indigo-600 font-semibold">Company Name Placeholder</p>
+                    <p id="detail-location" class="text-gray-500 mt-1">📍 Location Info</p>
+                </div>
+                <button onclick="alert('Application submitted successfully to this employer!')" class="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-3 rounded-lg font-bold shadow transition">Apply For This Job</button>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-2 space-y-4">
+                    <h3 class="text-xl font-bold text-gray-900">Role Summary</h3>
+                    <p class="text-gray-600 leading-relaxed">We are seeking a highly motivated and enthusiastic individual to join our local regional office branch. This role directly contributes to community operations and demands a reliable working professional.</p>
+                    
+                    <h3 class="text-xl font-bold text-gray-900">Core Requirements</h3>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-600">
+                        <li>Must live within commuting distance of target zip code area.</li>
+                        <li>Proven track record of success or foundational education certificates in this sector.</li>
+                        <li>Strong verbal communication skills and a friendly professional attitude.</li>
+                        <li>Ability to work structured shifts reliably throughout the standard work week.</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-4 rounded-xl border border-gray-200 space-y-4 h-fit text-sm">
+                    <h4 class="font-bold text-gray-900 text-base uppercase tracking-wider">Job Summary</h4>
+                    <div><span class="block text-gray-500">Employment Type</span><strong class="text-gray-800">Full-Time / Hourly</strong></div>
+                    <div><span class="block text-gray-500">Est. Salary Base</span><strong class="text-gray-800">Competitive Market Rates</strong></div>
+                    <div><span class="block text-gray-500">Date Published</span><strong class="text-gray-800">Just Now</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. POST A JOB -->
+        <section id="page-post-job" class="page-view max-w-2xl mx-auto bg-white p-6 md:p-8 rounded-xl shadow border border-gray-200 space-y-6">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold text-gray-900">Post an Open Position</h2>
+                <p class="text-gray-500 mt-1">Connect your local organization with local community candidates</p>
+            </div>
+            <form onsubmit="event.preventDefault(); alert('Your job listing request was successfully submitted for public display!'); showPage('home');" class="space-y-4">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-700">Company / Organization Name</label>
+                        <input type="text" required class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-700">Corporate Website (Optional)</label>
+                        <input type="url" class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600" placeholder="https://">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700">Job Vacancy Title</label>
+                    <input type="text" required class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600" placeholder="e.g. Lead Assistant Manager">
+                </div>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-700">Industry Segment</label>
+                        <select class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600">
+                            <option>Information Technology</option>
+                            <option>Education & Academics</option>
+                            <option>Sales & Marketing</option>
+                            <option>Government / Municipal</option>
+                            <option>Skilled Labor & Trades</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-700">Workforce Type</label>
+                        <select class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600">
+                            <option>Full-Time Position</option>
+                            <option>Part-Time Shift</option>
+                            <option>Contract Work</option>
+                            <option>Internship Arrangement</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700">Physical Work Location Address</label>
+                    <input type="text" required class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600" placeholder="Street Address, City, State, Zip">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700">Full Job Description & Duties</label>
+                    <textarea rows="5" required class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600" placeholder="Describe core daily objectives and applicant benchmarks..."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-lg shadow transition">Publish Live Listing</button>
+            </form>
+        </section>
+
+        <!-- 5. CATEGORIES -->
+        <section id="page-categories" class="page-view space-y-6">
+            <div class="text-center max-w-xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-900">Explore Open Roles by Category</h2>
+                <p class="text-gray-500 mt-1">Quickly drill down into targeted regional business sectors</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Cat 1 -->
+                <div class="bg-white p-6 rounded-xl border border-gray-200 text-center space-y-3 shadow-sm hover:border-indigo-400 transition cursor-pointer" onclick="showPage('find-jobs')">
+                    <div class="text-4xl">💻</div>
+                    <h3 class="text-lg font-bold text-gray-900">Information Technology</h3>
+                    <p class="text-xs font-semibold px-2 py-1 bg-indigo-50 text-indigo-700 rounded-full w-fit mx-auto">14 active roles</p>
+                </div>
+                <!-- Cat 2 -->
+                <div class="bg-white p-6 rounded-xl border border-gray-200 text-center space-y-3 shadow-sm hover:border-indigo-400 transition cursor-pointer" onclick="showPage('find-jobs')">
+                    <div class="text-4xl">🍎</div>
+                    <h3 class="text-lg font-bold text-gray-900">Education & Schools</h3>
+                    <p class="text-xs font-semibold px-2 py-1 bg-indigo-50 text-indigo-700 rounded-full w-fit mx-auto">8 active roles</p>
+                </div>
+                <!-- Cat 3 -->
+                <div class="bg-white p-6 rounded-xl border border-gray-200 text-center space-y-3 shadow-sm hover:border-indigo-400 transition cursor-pointer" onclick="showPage('find-jobs')">
+                    <div class="text-4xl">🏛️</div>
+                    <h3 class="text-lg font-bold text-gray-900">Government Work</h3>
+                    <p class="text-xs font-semibold px-2 py-1 bg-indigo-50 text-indigo-700 rounded-full w-fit mx-auto">5 active roles</p>
+                </div>
+                <!-- Cat 4 -->
+                <div class="bg-white p-6 rounded-xl border border-gray-200 text-center space-y-3 shadow-sm hover:border-indigo-400 transition cursor-pointer" onclick="showPage('find-jobs')">
+                    <div class="text-4xl">📈</div>
+                    <h3 class="text-lg font-bold text-gray-900">Sales & Marketing</h3>
+                    <p class="text-xs font-semibold px-2 py-1 bg-indigo-50 text-indigo-700 rounded-full w-fit mx-auto">11 active roles</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ABOUT -->
+        <section id="page-about" class="page-view max-w-3xl mx-auto bg-white p-6 md:p-8 rounded-xl shadow border border-gray-200 space-y-6">
+            <h2 class="text-3xl font-bold text-gray-900 border-b pb-2">Platform Infrastructure Purpose</h2>
+            <div class="space-y-4 text-gray-600 leading-relaxed">
+                <h3 class="text-xl font-bold text-indigo-900">Our Strategic Mission</h3>
+                <p>We believe you shouldn't have to face exhaustive multi-hour daily commutes just to unlock a sustainable, competitive, high-achieving career path. Our core organizational blueprint optimizes modern tech structures to highlight operations executing directly within municipal neighborhood pipelines.</p>
+                
+                <h3 class="text-xl font-bold text-indigo-900">The Problem We Clear Away</h3>
+                <p>Massive, standardized corporate job systems prioritize generic global entities, driving massive applicant inflation and hidden tracking software bottlenecks. <strong>Local Job Connector</strong> streamlines visibility directly for neighborhood operations and local candidates needing straightforward processing channels.</p>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT -->
+        <section id="page-contact" class="page-view max-w-4xl mx-auto flex flex-col md:flex-row gap-8 bg-white p-6 md:p-8 rounded-xl shadow border border-gray-200">
+            <div class="md:w-1/3 space-y-4">
+                <h2 class="text-3xl font-bold text-gray-900">Get in Touch</h2>
+                <p class="text-gray-600">Experiencing issues with an application processing system? Connect with our administration team.</p>
+                <div class="text-sm space-y-2">
+                    <p><strong>📧 Enterprise Email:</strong> support@localjobconnector.com</p>
+                    <p><strong>⏰ Operational Availability:</strong> Monday - Friday, 9AM - 5PM</p>
+                </div>
+            </div>
+            <div class="flex-grow border-t md:border-t-0 md:border-l border-gray-200 pt-6 md:pt-0 md:pl-8">
+                <form onsubmit="event.preventDefault(); alert('Inquiry successfully recorded! Our staff will follow up within 24 hours.'); this.reset();" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-700">Full Name</label>
+                        <input type="text" required class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-700">Inbound Contact Email</label>
+                        <input type="email" required class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold mb-1 text-gray-700">Brief Message Summary</label>
+                        <textarea rows="4" required class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600"></textarea>
+                    </div>
+                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded shadow transition text-sm">Send Administration Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 8. AUTHENTICATION (LOGIN / SIGNUP) -->
+        <section id="page-auth" class="page-view max-w-md mx-auto bg-white p-6 md:p-8 rounded-xl shadow border border-gray-200 space-y-6">
+            <div class="flex justify-center border-b pb-4 space-x-6">
+                <button id="tab-login" onclick="toggleAuthTab('login')" class="text-xl font-bold border-b-2 border-indigo-600 pb-2 px-4 text-indigo-600">Log In</button>
+                <button id="tab-signup" onclick="toggleAuthTab('signup')" class="text-xl font-bold border-b-2 border-transparent pb-2 px-4 text-gray-400 hover:text-gray-600">Sign Up</button>
+            </div>
+            
+            <!-- Login Form block -->
+            <form id="form-login" onsubmit="event.preventDefault(); alert('Logged in securely!'); showPage('home');" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700">Email Address</label>
+                    <input type="email" required class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700">Security Password</label>
+                    <input type="password" required class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600">
+                </div>
+                <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-2.5 rounded shadow transition">Enter Core Account</button>
+            </form>
+
+            <!-- Signup Form block -->
+            <form id="form-signup" onsubmit="event.preventDefault(); alert('Account registration request approved!'); showPage('home');" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-700">Choose Workspace Track</label>
+                    <div class="grid grid-cols-2 gap-4">
+                        <label class="border p-3 rounded-lg text-center font-bold cursor-pointer hover:border-indigo-500 block"><input type="radio" name="role" checked class="mr-1 accent-indigo-600"> Job Seeker</label>
+                        <label class="border p-3 rounded-lg text-center font-bold cursor-pointer hover:border-indigo-500 block"><input type="radio" name="role" class="mr-1 accent-indigo-600"> Employer</label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700">Email Address</label>
+                    <input type="email" required class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-700">Create Secure Password</label>
+                    <input type="password" required class="w-full border border-gray-300 p-2.5 rounded focus:outline-indigo-600">
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 rounded shadow transition">Register Profile Account</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER SYSTEM -->
+    <footer class="bg-gray-900 text-gray-400 text-sm py-6 border-t border-gray-800">
+        <div class="container mx-auto px-4 text-center space-y-2">
+            <p>&copy; 2026 Local Job Connector Project Platform. All Rights Reserved.</p>
+            <p class="text-xs text-gray-600">Designed with HTML5, Tailwind CSS, and Dynamic JavaScript Architecture Viewports.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTION LOGIC ARCHITECTURE (JAVASCRIPT) -->
+    <script>
+        // Simple Single Page routing handler
+        function showPage(pageId) {
+            // Find all views and disable active class state
+            const views = document.querySelectorAll('.page-view');
+            views.forEach(view => view.classList.remove('active'));
+            
+            // Set targeted layout visible
+            const targetView = document.getElementById('page-' + pageId);
+            if(targetView) {
+                targetView.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Dynamically populate Job details page attributes
+        function viewJob(title, company, location) {
+            document.getElementById('detail-title').innerText = title;
+            document.getElementById('detail-company').innerText = company;
+            document.getElementById('detail-location').innerText = "📍 " + location;
+            showPage('job-details');
+        }
+
+        // Handle Login vs Signup panels visualization swap
+        function toggleAuthTab(mode) {
+            const tabLogin = document.getElementById('tab-login');
+            const tabSignup = document.getElementById('tab-signup');
+            const formLogin = document.getElementById('form-login');
+            const formSignup = document.getElementById('form-signup');
+
+            if (mode === 'login') {
+                tabLogin.className = "text-xl font-bold border-b-2 border-indigo-600 pb-2 px-4 text-indigo-600";
+                tabSignup.className = "text-xl font-bold border-b-2 border-transparent pb-2 px-4 text-gray-400 hover:text-gray-600";
+                formLogin.classList.remove('hidden');
+                formSignup.classList.add('hidden');
+            } else {
+                tabSignup.className = "text-xl font-bold border-b-2 border-indigo-600 pb-2 px-4 text-indigo-600";
+                tabLogin.className = "text-xl font-bold border-b-2 border-transparent pb-2 px-4 text-gray-400 hover:text-gray-600";
+                formSignup.classList.remove('hidden');
+                formLogin.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
